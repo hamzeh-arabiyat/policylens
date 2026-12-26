@@ -53,3 +53,8 @@ __pycache__/
 *.egg-info/
 *.bak
 .DS_Store
+*.partial
+derived-*
+*.tmp
+*.ipc
+*.npz

@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "fields": [
+      "duplicate_keys",
+      "excluded",
+      "household",
+      "max_weight",
+      "min_group_n",
+      "min_state_n",
+      "min_weight",
+      "missing",
+      "n",
+      "raw",
+      "some_college",
+      "states",
+      "unmatched",
+      "weight",
+      "years",
+      "zeroed_positive"
+    ],
+    "size": 1
+  },
+  "flow": {
+    "fields": [
+      "n",
+      "removed",
+      "stage"
+    ],
+    "size": 5
+  },
+  "states": {
+    "fields": [
+      "anycov",
+      "anycov_unweighted",
+      "cohort",
+      "date",
+      "employed",
+      "excluded",
+      "expand",
+      "hours",
+      "medicaid",
+      "n",
+      "region",
+      "state",
+      "statefip",
+      "unemp",
+      "uninsured",
+      "weight",
+      "workedhours",
+      "workers",
+      "year"
+    ],
+    "size": 510
+  },
+  "models": {
+    "fields": [
+      "b",
+      "clusters",
+      "hi",
+      "holm",
+      "iterations",
+      "label",
+      "lo",
+      "n",
+      "outcome",
+      "p",
+      "r2",
+      "se",
+      "slope",
+      "spec",
+      "wild"
+    ],
+    "size": 66
+  },
+  "coefficients": {
+    "fields": [
+      "b",
+      "hi",
+      "lo",
+      "outcome",
+      "p",
+      "se",
+      "term"
+    ],
+    "size": 260
+  },
+  "loo": {
+    "fields": [
+      "b",
+      "clusters",
+      "hi",
+      "label",
+      "lo",
+      "n",
+      "outcome",
+      "p",
+      "r2",
+      "se",
+      "spec",
+      "state",
+      "wild"
+    ],
+    "size": 176
+  },
+  "groups": {
+    "fields": [
+      "anycov",
+      "anycov_hi",
+      "anycov_lo",
+      "cohort",
+      "dimension",
+      "employed",
+      "employed_hi",
+      "employed_lo",
+      "group",
+      "hours",
+      "hours_hi",
+      "hours_lo",
+      "medicaid",
+      "medicaid_hi",
+      "medicaid_lo",
+      "n",
+      "states",
+      "uninsured",
+      "uninsured_hi",
+      "uninsured_lo",
+      "weight",
+      "workedhours",
+      "workedhours_hi",
+      "workedhours_lo",
+      "workers",
+      "year"
+    ],
+    "size": 470
+  },
+  "subgroups": {
+    "fields": [
+      "b",
+      "clusters",
+      "diff_p",
+      "dimension",
+      "group",
+      "hi",
+      "lo",
+      "n",
+      "outcome",
+      "p",
+      "q",
+      "se"
+    ],
+    "size": 92
+  },
+  "cohorts": {
+    "fields": [
+      "b",
+      "cohort",
+      "comparison",
+      "controls",
+      "event",
+      "hi",
+      "lo",
+      "outcome",
+      "p",
+      "se",
+      "states",
+      "year"
+    ],
+    "size": 320
+  },
+  "events": {
+    "fields": [
+      "b",
+      "comparison",
+      "event",
+      "hi",
+      "lo",
+      "outcome",
+      "p",
+      "se",
+      "states"
+    ],
+    "size": 120
+  },
+  "att": {
+    "fields": [
+      "annual_drift",
+      "average_duration",
+      "b",
+      "break_even_drift",
+      "comparison",
+      "drift_high",
+      "drift_low",
+      "hi",
+      "lo",
+      "outcome",
+      "p",
+      "pre_p",
+      "se",
+      "states"
+    ],
+    "size": 8
+  },
+  "cohort_tests": {
+    "fields": [
+      "comparison",
+      "outcome",
+      "p"
+    ],
+    "size": 8
+  },
+  "trends": {
+    "fields": [
+      "adjusted",
+      "cohort",
+      "outcome",
+      "raw",
+      "year"
+    ],
+    "size": 80
+  },
+  "replication": {
+    "fields": [
+      "b",
+      "clusters",
+      "diff",
+      "explanation",
+      "hi",
+      "label",
+      "lo",
+      "n",
+      "outcome",
+      "p",
+      "r2",
+      "ref_b",
+      "ref_hi",
+      "ref_lo",
+      "ref_n",
+      "ref_p",
+      "ref_se",
+      "se",
+      "se_diff",
+      "spec",
+      "status",
+      "wild"
+    ],
+    "size": 4
+  },
+  "nonlinear": {
+    "fields": [
+      "b",
+      "clusters",
+      "diff",
+      "explanation",
+      "hi",
+      "iterations",
+      "label",
+      "lo",
+      "n",
+      "outcome",
+      "p",
+      "r2",
+      "ref_b",
+      "ref_hi",
+      "ref_lo",
+      "ref_n",
+      "ref_p",
+      "ref_se",
+      "se",
+      "se_diff",
+      "slope",
+      "spec",
+      "status",
+      "wild"
+    ],
+    "size": 2
+  },
+  "summary": {
+    "fields": [
+      "max",
+      "mean",
+      "median",
+      "min",
+      "n",
+      "sd",
+      "variable"
+    ],
+    "size": 15
+  },
+  "dictionary": {
+    "fields": [
+      "definition",
+      "variable"
+    ],
+    "size": 20
+  }
+}
