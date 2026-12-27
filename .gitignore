@@ -21,6 +21,7 @@ internal/
 *.log
 *.do
 *.doc*
+!.dockerignore
 *.ppt*
 *.rtf
 *.pdf

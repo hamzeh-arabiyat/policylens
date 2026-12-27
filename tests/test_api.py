@@ -160,6 +160,7 @@ def test_context_choices_match_browser():
     from src.assistant_tools import ROOT
 
     code = (ROOT / "web/src/assistant.ts").read_text(encoding="utf-8")
-    for name, (primary, secondary) in api.GUIDES.items():
-        pattern = rf'\b{name}\s*:\s*\[\s*"{primary}"\s*,\s*"{secondary}"\s*,?\s*\]'
-        assert re.search(pattern, code), name
+    mapping = code.split("const allowedGuides:", 1)[1].split("=", 1)[1].split("}", 1)[0]
+    pairs = re.findall(r"""(\w+)\s*:\s*\[\s*["'](\w+)["']\s*,\s*["'](\w+)["']\s*,?\s*\]""", mapping)
+    assert len(pairs) == len(api.GUIDES)
+    assert {name: (first, second) for name, first, second in pairs} == api.GUIDES

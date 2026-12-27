@@ -117,6 +117,9 @@ def test_reject_unapproved():
 @pytest.mark.private
 @pytest.mark.skipif(not RAW.is_file(), reason="Private validation requires the authorized local DTA")
 def test_real_data():
+    from src.data import hardware
+
+    hardware()
     f, recount = ingest(policy(), verify())
     assert [recount[k] for k in ("raw", "ages", "educ", "household", "n")] == [8225393] * 3 + [
         7641331,
@@ -129,3 +132,29 @@ def test_real_data():
     assert reference(d["models"], log) == (d["replication"], d["nonlinear"])
     check_summary(d["summary"], log)
     check_controls(d["coefficients"], log)
+
+
+@pytest.mark.private
+@pytest.mark.skipif(not RAW.is_file(), reason="Requires original research package")
+def test_all_empirical_tables():
+    """Re-estimate rather than reading a fitted object. Compare each released field."""
+    from src.data import hardware
+    from src.pipeline import generate, validate_release
+
+    hardware()
+    panel = policy()
+    f, stats = ingest(panel, verify())
+    fresh = generate(f, stats, panel)
+    validate_release(fresh)
+    frozen = payload()
+    assert fresh["meta"] == frozen["meta"]
+    for name, rows in fresh.items():
+        if name == "meta":
+            continue
+        for a, b in zip(rows, frozen[name], strict=True):
+            assert a.keys() == b.keys()
+            for field, value in a.items():
+                if isinstance(value, (float, np.floating)):
+                    assert value == pytest.approx(b[field], abs=1e-8, rel=1e-8), (name, field)
+                else:
+                    assert value == b[field], (name, field)
